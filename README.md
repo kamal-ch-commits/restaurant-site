@@ -1,9 +1,23 @@
-# Restaurant Site Management Platform
+# Restaurant Manager — Laravel & React
 
 Plateforme web complete de gestion de restaurant avec:
 
 - `backend/` : API Laravel 12 + Sanctum + MySQL
 - `frontend/` : SPA React + Vite + React Router + Axios
+
+## Découvrir le projet
+
+Une application full-stack qui relie la salle, la cuisine et le stock. Le backend expose une API REST ; le frontend React fournit les écrans adaptés aux différents rôles.
+
+### Parcours de démonstration locale
+
+1. Se connecter avec un compte de démonstration.
+2. Créer une réservation et consulter les tables disponibles.
+3. Créer une commande et l'envoyer en cuisine.
+4. Faire progresser son statut avec le compte cuisine.
+5. Enregistrer son paiement et consulter les mouvements de stock.
+
+Utiliser uniquement des données fictives pour ce parcours.
 
 ## 1. Analyse fonctionnelle
 
@@ -123,16 +137,18 @@ L'application gere l'exploitation complete d'un grand restaurant: utilisateurs, 
 - PHP 8.2+
 - Composer 2+
 - MySQL 8+
-- Node.js 20+
+- Node.js 22.12+
 
 ### Backend
 
 ```bash
 cd backend
 composer install
-copy .env.example .env
+cp .env.example .env
 php artisan key:generate
 ```
+
+Sous Windows, remplacer `cp` par `copy`.
 
 Configurer ensuite la connexion MySQL dans `backend/.env`, puis lancer:
 
@@ -145,7 +161,7 @@ php artisan serve
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -175,6 +191,8 @@ npm run build
 - `Responsable du stock` : ingredients, mouvements et alertes
 
 ## 8. Identifiants de test
+
+Comptes réservés à la démonstration locale ; remplacer leurs mots de passe avant toute mise en ligne.
 
 Mot de passe commun: `password`
 
@@ -231,5 +249,7 @@ Mot de passe commun: `password`
 
 ## 10. Verification
 
-- Tests backend: `php artisan test` -> OK
-- Build frontend: `npm run build` -> OK
+- Tests backend : `cd backend && php artisan test` — authentification, réservations et commandes.
+- Compilation frontend : `cd frontend && npm run build`.
+
+Les résultats des exécutions automatisées sont disponibles dans l'onglet Actions du dépôt.
